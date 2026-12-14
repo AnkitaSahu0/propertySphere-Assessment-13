@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -24,8 +23,6 @@ import maintenanceRoutes from './modules/maintenance/maintenance.routes.js';
 import paymentsRoutes from './modules/payments/payments.routes.js';
 import propertiesRoutes from './modules/properties/properties.routes.js';
 import visitsRoutes from './modules/visits/visits.routes.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export function createApp() {
   const app = express();

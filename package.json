@@ -2,7 +2,6 @@
   "name": "propertysphere",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "description": "PropertySphere — Property Listings, Rental Lifecycle & Facility Management Platform",
   "workspaces": [
     "apps/api",
@@ -13,7 +12,7 @@
     "dev:api": "npm --workspace=apps/api run dev",
     "dev:web": "npm --workspace=apps/web run dev",
     "dev:worker": "npm --workspace=apps/worker run dev",
-    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build && npm --workspace=apps/worker run build",
+    "build": "npm --workspace=apps/api run build:tsc && npm --workspace=apps/web run build && npm --workspace=apps/worker run build",
     "db:migrate": "npm --workspace=apps/api run db:migrate",
     "db:seed": "npm --workspace=apps/api run db:seed",
     "test:api": "npm --workspace=apps/api test",

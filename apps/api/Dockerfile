@@ -8,7 +8,7 @@ RUN npm install --workspace=apps/api --include-workspace-root=false
 COPY apps/api ./apps/api
 COPY db ./db
 COPY docs ./docs
-RUN npm --workspace=apps/api run build
+RUN npm --workspace=apps/api run build:tsc
 
 FROM node:22-alpine AS runner
 WORKDIR /app
