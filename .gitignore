@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Builds & caches
+.next/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Local runtime data & secrets
+.env
+.env.local
+.env.*.local
+.data/
+storage_local/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

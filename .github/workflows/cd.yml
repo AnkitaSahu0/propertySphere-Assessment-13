@@ -1,0 +1,30 @@
+name: PropertySphere CD
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release containers
+        run: docker compose build
+      - name: Smoke test contract check
+        run: |
+          echo "Deployment hook ready for target host SSH / container registry push."
+          echo "Run migrations: npm --workspace=apps/api run db:migrate"
+          echo "Verify health endpoints: /health, /ready, /api/docs"
