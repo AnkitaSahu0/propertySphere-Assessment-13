@@ -17,7 +17,7 @@ const WORKSPACE_NAV = [
   { href: '/broker', label: 'Broker CRM', roles: ['broker', 'owner', 'admin'] },
   { href: '/tenant', label: 'Tenant Hub', roles: ['prospective_tenant', 'active_tenant', 'admin'] },
   { href: '/leases', label: 'Leases', roles: ['owner', 'broker', 'active_tenant', 'prospective_tenant', 'admin'] },
-  { href: '/payments', label: 'Rent & Deposits', roles: ['owner', 'active_tenant', 'admin'] },
+  { href: '/payments', label: 'Payments', roles: ['owner', 'active_tenant', 'admin'] },
   { href: '/maintenance', label: 'Maintenance', roles: ['owner', 'active_tenant', 'facility_manager', 'admin'] },
   { href: '/documents', label: 'Documents', roles: ['owner', 'broker', 'active_tenant', 'facility_manager', 'admin'] },
   { href: '/analytics', label: 'Analytics', roles: ['owner', 'broker', 'admin'] },
@@ -62,14 +62,14 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {PUBLIC_NAV.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-[#0B1220] text-[#FAF8F4]'
                       : 'text-[#334155] hover:bg-[#EFECE4] hover:text-[#0B1220]'
@@ -85,7 +85,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-[#0B1220] text-[#FAF8F4]'
                       : 'text-[#334155] hover:bg-[#EFECE4] hover:text-[#0B1220]'

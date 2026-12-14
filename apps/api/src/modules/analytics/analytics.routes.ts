@@ -192,7 +192,10 @@ router.get('/geo-search', optionalAuthenticate, async (req, res, next) => {
           ...row,
           asking_rent: Number(row.asking_rent),
           deposit_amount: Number(row.deposit_amount),
-          available_from: String(row.available_from).slice(0, 10),
+          available_from:
+            (row.available_from as unknown) instanceof Date
+              ? (row.available_from as unknown as Date).toISOString().slice(0, 10)
+              : String(row.available_from).slice(0, 10),
           bathrooms: Number(row.bathrooms),
           amenities: Array.isArray(row.amenities) ? row.amenities : [],
           image_urls: Array.isArray(row.image_urls) ? row.image_urls : ['/images/prop-aurelia.svg'],
