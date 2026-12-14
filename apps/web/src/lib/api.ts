@@ -93,6 +93,16 @@ export async function apiFetch<T>(
         ...rest,
         headers: buildHeaders(refreshed.accessToken),
       });
+    } else {
+      setStoredSession(null);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('ps:auth-expired'));
+      }
+    }
+  } else if (res.status === 401 && !skipAuth && session) {
+    setStoredSession(null);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('ps:auth-expired'));
     }
   }
 

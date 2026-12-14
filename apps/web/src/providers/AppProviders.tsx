@@ -45,7 +45,14 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       setUser(existing.user);
     }
     setIsReady(true);
-  }, []);
+
+    const handleExpired = () => {
+      setUser(null);
+      queryClient.clear();
+    };
+    window.addEventListener('ps:auth-expired', handleExpired);
+    return () => window.removeEventListener('ps:auth-expired', handleExpired);
+  }, [queryClient]);
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await apiFetch<{
