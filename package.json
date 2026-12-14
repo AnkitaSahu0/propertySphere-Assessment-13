@@ -2,6 +2,7 @@
   "name": "propertysphere",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "PropertySphere — Property Listings, Rental Lifecycle & Facility Management Platform",
   "workspaces": [
     "apps/api",
