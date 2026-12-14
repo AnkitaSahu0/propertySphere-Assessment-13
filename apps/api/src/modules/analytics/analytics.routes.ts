@@ -198,7 +198,7 @@ router.get('/geo-search', optionalAuthenticate, async (req, res, next) => {
               : String(row.available_from).slice(0, 10),
           bathrooms: Number(row.bathrooms),
           amenities: Array.isArray(row.amenities) ? row.amenities : [],
-          image_urls: Array.isArray(row.image_urls) ? row.image_urls : ['/images/prop-aurelia.svg'],
+          image_urls: Array.isArray(row.image_urls) ? row.image_urls : ['/images/prop-aurelia.jpg'],
         })),
       },
       res.locals.requestId

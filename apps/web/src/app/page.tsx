@@ -178,7 +178,7 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-[#24324B] bg-[#111B2E] shadow-2xl">
                 <img
-                  src="/images/prop-bandra.svg"
+                  src="/images/prop-bandra.jpg"
                   alt="Featured PropertySphere Sky Residence"
                   className="aspect-[16/10] w-full object-cover"
                 />
@@ -269,6 +269,46 @@ export default function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Interior & Planning Showcase */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E5E0D8] bg-[#0B1220] text-white lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <img
+              src="/images/prop-interior.jpg"
+              alt="Curated residence interior living room"
+              className="h-full min-h-[280px] w-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-6 flex flex-col justify-center p-8 sm:p-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D49B42]">
+              District Intelligence &amp; Advisory
+            </p>
+            <h2 className="font-display mt-2 text-3xl font-bold leading-tight sm:text-4xl">
+              Compare Districts &amp; Plan Lease Economics Before You Tour
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
+              Explore micro-market rent benchmarks across Indiranagar, Sadashivanagar, Bandra
+              West, and Koregaon Park, or model owner rental yield and lessee move-in budgets in
+              seconds.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/neighborhoods"
+                className="rounded-xl bg-[#D49B42] px-5 py-2.5 text-sm font-bold text-[#0B1220] hover:bg-[#E2AD58] transition-colors"
+              >
+                Explore Neighborhoods
+              </Link>
+              <Link
+                href="/calculator"
+                className="rounded-xl border border-[#2D3B55] px-5 py-2.5 text-sm font-semibold text-white hover:border-[#D49B42] transition-colors"
+              >
+                Open Yield &amp; Rent Estimator
+              </Link>
+            </div>
           </div>
         </div>
       </section>

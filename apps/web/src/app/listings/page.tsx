@@ -89,7 +89,7 @@ function ListingsDirectoryContent() {
         status: 'active',
         unit_number: h.unit_number || 'Suite',
         furnishing: h.furnishing || 'fully_furnished',
-        image_urls: h.image_urls || ['/images/prop-aurelia.svg'],
+        image_urls: h.image_urls || ['/images/prop-aurelia.jpg'],
       }))
     : standardData?.data || [];
 

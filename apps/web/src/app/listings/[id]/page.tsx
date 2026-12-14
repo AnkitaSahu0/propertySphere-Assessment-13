@@ -69,6 +69,7 @@ export default function ListingDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'visit' | 'inquiry' | 'apply'>('visit');
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [feedback, setFeedback] = useState<{ tone: 'ok' | 'err'; text: string } | null>(null);
 
   // Forms
@@ -183,10 +184,11 @@ export default function ListingDetailPage() {
     );
   }
 
-  const imageSrc =
+  const gallery =
     Array.isArray(listing.image_urls) && listing.image_urls.length > 0
-      ? listing.image_urls[0]
-      : '/images/prop-aurelia.svg';
+      ? listing.image_urls
+      : ['/images/prop-aurelia.jpg', '/images/prop-interior.jpg'];
+  const imageSrc = gallery[activePhotoIdx] || gallery[0];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -200,8 +202,26 @@ export default function ListingDetailPage() {
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Dossier Column */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#0B1220]">
-            <img src={imageSrc} alt={listing.property_title} className="aspect-[16/10] w-full object-cover" />
+          <div className="space-y-3">
+            <div className="overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#0B1220]">
+              <img src={imageSrc} alt={listing.property_title} className="aspect-[16/10] w-full object-cover" />
+            </div>
+            {gallery.length > 1 && (
+              <div className="grid grid-cols-4 gap-3">
+                {gallery.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActivePhotoIdx(idx)}
+                    className={`overflow-hidden rounded-xl border-2 transition-all cursor-pointer ${
+                      idx === activePhotoIdx ? 'border-[#B87D2B]' : 'border-[#E5E0D8] opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={src} alt={`${listing.property_title} view ${idx + 1}`} className="aspect-[16/10] w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="rounded-2xl border border-[#E5E0D8] bg-white p-6 sm:p-8">

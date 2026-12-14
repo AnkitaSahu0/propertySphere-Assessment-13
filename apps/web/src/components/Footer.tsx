@@ -26,9 +26,10 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><Link href="/listings" className="hover:text-white transition-colors">Browse Residences</Link></li>
+              <li><Link href="/neighborhoods" className="hover:text-white transition-colors">Neighborhood Guides</Link></li>
+              <li><Link href="/calculator" className="hover:text-white transition-colors">Yield &amp; Rent Estimator</Link></li>
               <li><Link href="/owner" className="hover:text-white transition-colors">Owner Portfolio</Link></li>
               <li><Link href="/broker" className="hover:text-white transition-colors">Broker CRM</Link></li>
-              <li><Link href="/tenant" className="hover:text-white transition-colors">Tenant Hub</Link></li>
             </ul>
           </div>
           <div>
@@ -39,6 +40,7 @@ export function Footer() {
               <li><Link href="/leases" className="hover:text-white transition-colors">Lease Execution</Link></li>
               <li><Link href="/payments" className="hover:text-white transition-colors">Rent &amp; Deposits</Link></li>
               <li><Link href="/maintenance" className="hover:text-white transition-colors">Maintenance Desk</Link></li>
+              <li><Link href="/inspections" className="hover:text-white transition-colors">Unit Inspections</Link></li>
               <li><Link href="/documents" className="hover:text-white transition-colors">Document Vault</Link></li>
             </ul>
           </div>

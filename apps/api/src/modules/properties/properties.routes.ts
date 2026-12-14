@@ -124,7 +124,7 @@ router.post('/', authenticate, requireRole('owner', 'admin'), async (req, res, n
         input.yearBuilt || null,
         input.totalFloors,
         JSON.stringify(input.amenities),
-        JSON.stringify(['/images/prop-aurelia.svg']),
+        JSON.stringify(['/images/prop-aurelia.jpg', '/images/prop-interior.jpg']),
         input.description,
         input.valuationEstimate,
       ]

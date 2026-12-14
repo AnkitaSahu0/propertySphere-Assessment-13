@@ -10,18 +10,28 @@ import { formatRoleLabel } from '@/lib/format';
 const PUBLIC_NAV = [
   { href: '/', label: 'Home' },
   { href: '/listings', label: 'Residences' },
+  { href: '/neighborhoods', label: 'Neighborhoods' },
+  { href: '/calculator', label: 'Estimator' },
 ];
 
-const WORKSPACE_NAV = [
+const PRIMARY_PORTAL_NAV = [
+  { href: '/owner', label: 'Owner Portal', roles: ['owner', 'admin'] },
+  { href: '/broker', label: 'Broker CRM', roles: ['broker', 'admin'] },
+  { href: '/tenant', label: 'Tenant Hub', roles: ['prospective_tenant', 'active_tenant'] },
+  { href: '/maintenance', label: 'Maintenance', roles: ['facility_manager'] },
+];
+
+const OPERATIONS_NAV = [
   { href: '/owner', label: 'Owner Portal', roles: ['owner', 'admin'] },
   { href: '/broker', label: 'Broker CRM', roles: ['broker', 'owner', 'admin'] },
   { href: '/tenant', label: 'Tenant Hub', roles: ['prospective_tenant', 'active_tenant', 'admin'] },
   { href: '/leases', label: 'Leases', roles: ['owner', 'broker', 'active_tenant', 'prospective_tenant', 'admin'] },
-  { href: '/payments', label: 'Payments', roles: ['owner', 'active_tenant', 'admin'] },
+  { href: '/payments', label: 'Rent & Deposits', roles: ['owner', 'active_tenant', 'admin'] },
   { href: '/maintenance', label: 'Maintenance', roles: ['owner', 'active_tenant', 'facility_manager', 'admin'] },
-  { href: '/documents', label: 'Documents', roles: ['owner', 'broker', 'active_tenant', 'facility_manager', 'admin'] },
+  { href: '/inspections', label: 'Inspections', roles: ['owner', 'facility_manager', 'active_tenant', 'admin'] },
+  { href: '/documents', label: 'Document Vault', roles: ['owner', 'broker', 'active_tenant', 'facility_manager', 'admin'] },
   { href: '/analytics', label: 'Analytics', roles: ['owner', 'broker', 'admin'] },
-  { href: '/admin', label: 'Operations', roles: ['admin'] },
+  { href: '/admin', label: 'Admin Console', roles: ['admin'] },
 ];
 
 export function Navbar() {
@@ -30,14 +40,19 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [opsOpen, setOpsOpen] = useState(false);
 
-  const visibleWorkspaces = user
-    ? WORKSPACE_NAV.filter((item) => item.roles.includes(user.role))
+  const primaryPortals = user
+    ? PRIMARY_PORTAL_NAV.filter((item) => item.roles.includes(user.role))
+    : [];
+  const opsItems = user
+    ? OPERATIONS_NAV.filter((item) => item.roles.includes(user.role))
     : [];
 
   const handleLogout = async () => {
     await logout();
     setMenuOpen(false);
+    setOpsOpen(false);
     setMobileOpen(false);
     router.push('/');
   };
@@ -62,14 +77,14 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden lg:flex items-center gap-1">
             {PUBLIC_NAV.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-[#0B1220] text-[#FAF8F4]'
                       : 'text-[#334155] hover:bg-[#EFECE4] hover:text-[#0B1220]'
@@ -79,13 +94,14 @@ export function Navbar() {
                 </Link>
               );
             })}
-            {visibleWorkspaces.map((item) => {
+
+            {primaryPortals.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-[#0B1220] text-[#FAF8F4]'
                       : 'text-[#334155] hover:bg-[#EFECE4] hover:text-[#0B1220]'
@@ -95,6 +111,36 @@ export function Navbar() {
                 </Link>
               );
             })}
+
+            {user && opsItems.length > 0 && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setOpsOpen((o) => !o)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-sm font-medium text-[#334155] hover:bg-[#EFECE4] hover:text-[#0B1220] whitespace-nowrap cursor-pointer"
+                >
+                  Workspaces <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                {opsOpen && (
+                  <div className="absolute left-0 mt-2 w-56 rounded-xl border border-[#E5E0D8] bg-white p-1.5 shadow-lg">
+                    {opsItems.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setOpsOpen(false)}
+                        className={`block rounded-lg px-3 py-2 text-sm font-medium ${
+                          pathname === item.href
+                            ? 'bg-[#0B1220] text-[#D49B42]'
+                            : 'text-[#334155] hover:bg-[#FAF8F4]'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </nav>
 
           {/* Auth Controls */}
@@ -104,7 +150,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMenuOpen((o) => !o)}
-                  className="flex items-center gap-2 rounded-lg border border-[#E5E0D8] bg-white px-3 py-1.5 text-left hover:border-[#B87D2B] transition-colors"
+                  className="flex items-center gap-2 rounded-lg border border-[#E5E0D8] bg-white px-3 py-1.5 text-left hover:border-[#B87D2B] transition-colors cursor-pointer"
                 >
                   <UserCircle2 className="h-5 w-5 text-[#B87D2B]" />
                   <div className="leading-tight">
@@ -121,7 +167,7 @@ export function Navbar() {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors"
+                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign Out
@@ -161,15 +207,15 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#E5E0D8] bg-white px-4 py-4 space-y-2">
-          {[...PUBLIC_NAV, ...visibleWorkspaces].map((item) => {
+        <div className="lg:hidden border-t border-[#E5E0D8] bg-white px-4 py-4 space-y-1.5">
+          {[...PUBLIC_NAV, ...opsItems].map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block rounded-lg px-3 py-2.5 text-sm font-medium ${
+                className={`block rounded-lg px-3 py-2 text-sm font-medium ${
                   active ? 'bg-[#0B1220] text-white' : 'text-[#334155] hover:bg-[#FAF8F4]'
                 }`}
               >

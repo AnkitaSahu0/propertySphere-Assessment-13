@@ -34,7 +34,7 @@ export function ListingCard({ item }: { item: ListingSummary }) {
   const imageSrc =
     Array.isArray(item.image_urls) && item.image_urls.length > 0
       ? item.image_urls[0]
-      : '/images/prop-aurelia.svg';
+      : '/images/prop-aurelia.jpg';
 
   return (
     <Link
