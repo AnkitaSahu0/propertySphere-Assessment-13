@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <defs>
+    <linearGradient id="skyV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132A24"/>
+      <stop offset="100%" stop-color="#0B1916"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#skyV)"/>
+  <circle cx="170" cy="120" r="46" fill="#E7BA6E" fill-opacity="0.24"/>
+  <rect x="110" y="210" width="580" height="230" fill="#FAF8F4" fill-opacity="0.95"/>
+  <rect x="95" y="196" width="610" height="20" fill="#B87D2B"/>
+  <rect x="150" y="135" width="320" height="75" fill="#EDE7DC"/>
+  <rect x="140" y="125" width="340" height="14" fill="#0F6B4E"/>
+  <rect x="178" y="152" width="110" height="44" fill="#182742" fill-opacity="0.85"/>
+  <rect x="315" y="152" width="120" height="44" fill="#182742" fill-opacity="0.85"/>
+  <rect x="160" y="252" width="180" height="140" fill="#182742"/>
+  <rect x="380" y="252" width="130" height="140" fill="#D49B42" fill-opacity="0.28" stroke="#B87D2B" stroke-width="2"/>
+  <rect x="545" y="252" width="110" height="140" fill="#182742"/>
+  <rect x="0" y="440" width="800" height="80" fill="#0F6B4E" fill-opacity="0.35"/>
+  <rect x="180" y="452" width="440" height="28" rx="4" fill="#2A6F7B" fill-opacity="0.65"/>
+</svg>

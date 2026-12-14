@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --bg-ivory: #faf8f4;
+  --bg-paper: #ffffff;
+  --ink-obsidian: #0b1220;
+  --ink-slate: #334155;
+  --ink-muted: #64748b;
+  --brass: #b87d2b;
+  --brass-bright: #d49b42;
+  --emerald-deep: #0f6b4e;
+  --border-hairline: #e5e0d8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--ink-obsidian);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

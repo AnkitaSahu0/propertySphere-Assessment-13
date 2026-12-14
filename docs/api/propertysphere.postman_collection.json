@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "PropertySphere API v1",
+    "_postman_id": "a13-propertysphere-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"owner@propertysphere.io\",\n  \"password\": \"Owner#Sphere2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Listings - Search Active",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/listings?city=Bengaluru"
+      }
+    },
+    {
+      "name": "Geospatial - Radius Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics/geo-search?lat=12.9716&lon=77.5946&radiusKm=15"
+      }
+    },
+    {
+      "name": "Portfolio - Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/analytics/portfolio"
+      }
+    },
+    {
+      "name": "Leases - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/leases"
+      }
+    },
+    {
+      "name": "Rent - Pay Schedule (Idempotent)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "postman-rent-pay-001" }
+        ],
+        "url": "{{baseUrl}}/payments/pay-rent",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rentScheduleId\": \"99999999-9999-4999-8999-999999999903\",\n  \"amount\": 68000\n}"
+        }
+      }
+    }
+  ]
+}

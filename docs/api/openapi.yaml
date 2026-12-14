@@ -1,0 +1,215 @@
+openapi: 3.0.3
+info:
+  title: PropertySphere Core REST API
+  version: 1.0.0
+  description: Property listings, geospatial search, inquiries, site visits, applications, leases, rent schedules, payments, deposits, maintenance, and protected documents.
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local API server
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user account
+      responses:
+        "201": { description: Account created }
+        "409": { description: Email already registered }
+  /auth/login:
+    post:
+      summary: Authenticate with email and password
+      responses:
+        "200": { description: Access and refresh tokens issued }
+        "401": { description: Invalid credentials }
+  /auth/refresh:
+    post:
+      summary: Rotate refresh token and obtain new access token
+      responses:
+        "200": { description: Tokens rotated }
+  /listings:
+    get:
+      summary: Search active property listings with pagination and filters
+      parameters:
+        - name: city
+          in: query
+          schema: { type: string }
+        - name: propertyType
+          in: query
+          schema: { type: string }
+        - name: minRent
+          in: query
+          schema: { type: number }
+        - name: maxRent
+          in: query
+          schema: { type: number }
+        - name: minBedrooms
+          in: query
+          schema: { type: integer }
+      responses:
+        "200": { description: Paginated listings }
+    post:
+      summary: Publish a new unit listing
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Listing created }
+  /listings/{id}:
+    get:
+      summary: Retrieve listing dossier and status/price history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Listing detail }
+  /properties:
+    get:
+      summary: List properties scoped to owner, broker, facility manager, or admin
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Property list }
+    post:
+      summary: Register a property asset
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Property created }
+  /properties/{id}/units:
+    post:
+      summary: Add a rentable unit to a property
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "201": { description: Unit created }
+  /inquiries:
+    post:
+      summary: Submit a prospect inquiry for a listing
+      responses:
+        "201": { description: Inquiry recorded }
+    get:
+      summary: List inquiries scoped by role
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Inquiry list }
+  /visits:
+    post:
+      summary: Request a guided site visit
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Visit requested }
+    get:
+      summary: List site visits scoped by role
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Visit list }
+  /applications:
+    post:
+      summary: Submit a rental application (blocks duplicate active applications)
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Application submitted }
+        "409": { description: Duplicate active application }
+    get:
+      summary: List applications scoped by role
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Application list }
+  /applications/{id}/status:
+    patch:
+      summary: Approve, reject, or withdraw an application
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Status updated }
+  /leases:
+    post:
+      summary: Draft a lease from an approved application and create sandbox e-sign envelope
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Lease drafted }
+    get:
+      summary: List leases scoped by role
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Lease list }
+  /leases/{id}/sign:
+    post:
+      summary: Record tenant or owner non-binding sandbox signature
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Signature recorded }
+  /leases/{id}/activate:
+    post:
+      summary: Activate signed lease atomically with unit overlap guard and rent schedule generation
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Lease activated }
+        "409": { description: Overlapping active lease }
+  /rent-schedules:
+    get:
+      summary: View monthly rent schedule items
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Rent schedules }
+  /payments/pay-rent:
+    post:
+      summary: Pay rent schedule item using idempotency key and sandbox gateway
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Payment succeeded }
+        "400": { description: Payment amount mismatch }
+  /maintenance:
+    post:
+      summary: Open a maintenance ticket for a leased unit
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Ticket created }
+    get:
+      summary: List maintenance requests scoped by role
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Maintenance list }
+  /documents/{id}/signed-url:
+    post:
+      summary: Issue short-lived signed download URL after authorization check
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Signed URL generated }
+        "403": { description: Forbidden }
+  /analytics/portfolio:
+    get:
+      summary: Compute portfolio occupancy, yield, arrears, and valuation indicators
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Portfolio analytics report }
+  /analytics/geo-search:
+    get:
+      summary: Radius geospatial search and neighborhood analytics
+      responses:
+        "200": { description: Geo search matches and area buckets }
