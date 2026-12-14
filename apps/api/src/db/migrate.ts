@@ -5,7 +5,11 @@ import { closeDb, execSql, query } from './client.js';
 import { logger } from '../utils/logger.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const MIGRATIONS_DIR = path.resolve(__dirname, '../../../../db/migrations');
+const CANDIDATE_DIRS = [
+  path.resolve(__dirname, '../../../../db/migrations'),
+  path.resolve(__dirname, './migrations'),
+];
+const MIGRATIONS_DIR = CANDIDATE_DIRS.find((d) => fs.existsSync(d)) || CANDIDATE_DIRS[0];
 
 export async function runMigrations(): Promise<string[]> {
   if (!fs.existsSync(MIGRATIONS_DIR)) {
