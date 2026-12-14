@@ -90,10 +90,16 @@ class GeoPropertyItem(BaseModel):
     latitude: float = Field(ge=-90.0, le=90.0)
     longitude: float = Field(ge=-180.0, le=180.0)
     asking_rent: float = Field(gt=0)
+    deposit_amount: float = Field(ge=0, default=0)
+    available_from: Optional[str] = None
+    unit_number: Optional[str] = None
     bedrooms: int = Field(ge=0)
+    bathrooms: float = Field(gt=0, default=2.0)
     area_sqft: int = Field(gt=0)
+    furnishing: Optional[str] = None
     occupancy_status: str
     amenities: List[str] = Field(default_factory=list)
+    image_urls: List[str] = Field(default_factory=list)
 
 
 class GeoSearchRequest(BaseModel):

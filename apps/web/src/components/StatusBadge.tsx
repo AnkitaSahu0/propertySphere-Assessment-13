@@ -29,7 +29,7 @@ export function StatusBadge({ status }: { status: string }) {
   const cls = TONE_MAP[status] || 'bg-slate-100 text-slate-700 border-slate-200';
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide border capitalize ${cls}`}
+      className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-xs font-semibold tracking-wide border capitalize ${cls}`}
     >
       {status.replace(/_/g, ' ')}
     </span>

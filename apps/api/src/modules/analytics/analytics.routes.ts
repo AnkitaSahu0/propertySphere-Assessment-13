@@ -150,15 +150,22 @@ router.get('/geo-search', optionalAuthenticate, async (req, res, next) => {
       latitude: number;
       longitude: number;
       asking_rent: string;
+      deposit_amount: string;
+      available_from: string;
+      unit_number: string;
       bedrooms: number;
+      bathrooms: string;
       area_sqft: number;
+      furnishing: string;
       occupancy_status: string;
       amenities: string[];
+      image_urls: string[];
     }>(
       `SELECT l.id AS listing_id, l.property_id, l.unit_id,
               p.title, l.headline, p.property_type, p.neighborhood, p.city,
-              p.latitude, p.longitude, l.asking_rent,
-              u.bedrooms, u.area_sqft, u.occupancy_status, p.amenities
+              p.latitude, p.longitude, l.asking_rent, l.deposit_amount, l.available_from,
+              u.unit_number, u.bedrooms, u.bathrooms, u.area_sqft, u.furnishing,
+              u.occupancy_status, p.amenities, p.image_urls
        FROM listings l
        JOIN units u ON u.id = l.unit_id
        JOIN properties p ON p.id = l.property_id
@@ -184,7 +191,11 @@ router.get('/geo-search', optionalAuthenticate, async (req, res, next) => {
         items: listingsRes.rows.map((row) => ({
           ...row,
           asking_rent: Number(row.asking_rent),
+          deposit_amount: Number(row.deposit_amount),
+          available_from: String(row.available_from).slice(0, 10),
+          bathrooms: Number(row.bathrooms),
           amenities: Array.isArray(row.amenities) ? row.amenities : [],
+          image_urls: Array.isArray(row.image_urls) ? row.image_urls : ['/images/prop-aurelia.svg'],
         })),
       },
       res.locals.requestId

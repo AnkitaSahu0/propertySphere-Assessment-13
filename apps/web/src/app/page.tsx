@@ -121,13 +121,13 @@ export default function HomePage() {
                 onSubmit={handleHeroSearch}
                 className="mt-8 grid grid-cols-1 gap-3 rounded-2xl border border-[#24324B] bg-[#111B2E] p-3 sm:grid-cols-12"
               >
-                <div className="sm:col-span-5 flex items-center gap-2 rounded-xl bg-[#0B1220] px-3.5 py-2.5 border border-[#1E293B]">
+                <div className="sm:col-span-4 flex items-center gap-2 rounded-xl bg-[#0B1220] px-3.5 py-2.5 border border-[#1E293B]">
                   <Search className="h-4 w-4 text-[#D49B42] shrink-0" />
                   <input
                     type="text"
                     value={queryText}
                     onChange={(e) => setQueryText(e.target.value)}
-                    placeholder="Neighborhood, building, or loft..."
+                    placeholder="Area or building..."
                     className="w-full bg-transparent text-sm text-white placeholder-[#64748B] focus:outline-none"
                   />
                 </div>
@@ -144,7 +144,7 @@ export default function HomePage() {
                     <option value="Pune">Pune</option>
                   </select>
                 </div>
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-3">
                   <input
                     type="number"
                     min="0"

@@ -54,10 +54,16 @@ export interface GeoSearchInput {
     latitude: number;
     longitude: number;
     asking_rent: number;
+    deposit_amount?: number;
+    available_from?: string;
+    unit_number?: string;
     bedrooms: number;
+    bathrooms?: number;
     area_sqft: number;
+    furnishing?: string;
     occupancy_status: string;
     amenities: string[];
+    image_urls?: string[];
   }>;
 }
 
